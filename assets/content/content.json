@@ -560,9 +560,7 @@
    "title": "UN Volunteers (UNV)",
    "summary": "On-site and online roles worldwide",
    "url": "https://www.unv.org/",
-   "regions": [
-    "International"
-   ],
+   "regions": [],
    "audiences": [],
    "topics": []
   },
@@ -656,9 +654,7 @@
    "title": "Idealist.org",
    "summary": "Global database of volunteer roles and social impact jobs",
    "url": "https://www.idealist.org/en",
-   "regions": [
-    "International"
-   ],
+   "regions": [],
    "audiences": [],
    "topics": [],
    "hub": true
@@ -938,9 +934,7 @@
    "title": "Devpost hackathons",
    "summary": "Year-round",
    "url": "https://devpost.com/hackathons",
-   "regions": [
-    "International"
-   ],
+   "regions": [],
    "audiences": [
     "University"
    ],

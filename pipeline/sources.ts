@@ -48,7 +48,8 @@ export async function hackclub(load: Load, today: Date): Promise<Draft[]> {
       title: plain(e.name, 120),
       summary: 'Student hackathon',
       url: https(e.website),
-      regions: [e.virtual ? 'International' : e.countryCode === 'CA' ? 'Canada' : 'United States'],
+      // No region means open anywhere.
+      regions: e.virtual ? [] : [e.countryCode === 'CA' ? 'Canada' : 'United States'],
       audiences: ['High school'],
       location: e.virtual ? 'Online' : plain([e.city, e.state].filter(Boolean).join(', '), 80) || undefined,
       dates: [...new Set([e.start, e.end].map((d) => localDay(d, e.state)))].join(' to '),
