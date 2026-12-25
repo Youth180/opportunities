@@ -218,7 +218,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "volunteering-canada-service-corps",
@@ -242,7 +243,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "volunteering-ten-thousand-villages",
@@ -423,7 +425,8 @@
    ],
    "audiences": [],
    "topics": [],
-   "area": "Peel Region"
+   "area": "Peel Region",
+   "hub": true
   },
   {
    "id": "volunteering-volunteer-mbc",
@@ -436,7 +439,8 @@
    ],
    "audiences": [],
    "topics": [],
-   "area": "Peel Region"
+   "area": "Peel Region",
+   "hub": true
   },
   {
    "id": "volunteering-polycultural-community-services",
@@ -462,7 +466,8 @@
    ],
    "audiences": [],
    "topics": [],
-   "area": "Peel Region"
+   "area": "Peel Region",
+   "hub": true
   },
   {
    "id": "volunteering-serve-gov",
@@ -510,7 +515,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "volunteering-va-volunteering",
@@ -654,7 +660,8 @@
     "International"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "volunteering-afs-intercultural-programs",
@@ -692,7 +699,8 @@
    "audiences": [
     "High school"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "extracurricular-toastmasters-gavel-clubs-community-clubs",
@@ -705,7 +713,8 @@
     "High school",
     "University"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "extracurricular-deca",
@@ -803,7 +812,8 @@
    "audiences": [
     "High school"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "extracurricular-science-fairs-competitions-national-directories",
@@ -815,7 +825,8 @@
    "audiences": [
     "High school"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "extracurricular-key-club",
@@ -933,7 +944,8 @@
    "audiences": [
     "University"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "extracurricular-formula-student-formula-sae",
