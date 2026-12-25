@@ -6,7 +6,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** In a student role these name the team, not the level: "Product Manager Intern", "Senior Design Co-op". */
 const levels = ['senior', 'sr', 'staff', 'principal', 'director', 'manager', 'head of', 'vp'];
-const studentRole = /\b(intern(ship)?|co-?op|student)\b/i;
+const studentRole = /\b(intern(ship)?s?|co-?op|students?)\b/i;
 
 export function isBlocked(d: Draft, words: string[], ids: string[]): boolean {
   if (ids.includes(d.id)) return true;

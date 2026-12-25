@@ -18,11 +18,27 @@ const https = (u: unknown) => String(u ?? '').replace(/^http:/, 'https:');
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const inDays = (from: Date, n: number) => day(new Date(from.getTime() + n * 86400000));
 
+// The feed gives moments in time, so the day depends on where the event is.
+const zones: [string, RegExp][] = [
+  ['America/Los_Angeles', /^(California|Washington|Oregon|Nevada|British Columbia|Yukon)$/],
+  ['America/Denver', /^(Colorado|Utah|Arizona|New Mexico|Montana|Wyoming|Idaho|Alberta)$/],
+  ['America/Chicago', /^(Texas|Illinois|Wisconsin|Minnesota|Iowa|Missouri|Arkansas|Louisiana|Mississippi|Alabama|Oklahoma|Kansas|Nebraska|South Dakota|North Dakota|Tennessee|Manitoba|Saskatchewan)$/],
+  ['America/Anchorage', /^Alaska$/],
+  ['Pacific/Honolulu', /^Hawaii$/],
+];
+function localDay(moment: unknown, state: unknown): string {
+  const text = String(moment);
+  const time = new Date(text);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text) || Number.isNaN(time.getTime())) return text.slice(0, 10);
+  const timeZone = zones.find(([, states]) => states.test(String(state)))?.[0] ?? 'America/Toronto';
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(time);
+}
+
 export async function hackclub(load: Load, today: Date): Promise<Draft[]> {
   const events = (await load('https://hackathons.hackclub.com/api/events/upcoming')) as any[];
   return events
     .filter((e) => e.virtual || ['CA', 'US'].includes(e.countryCode))
-    .filter((e) => String(e.end).slice(0, 10) >= day(today))
+    .filter((e) => localDay(e.end, e.state) >= day(today))
     .map((e) => ({
       id: `hackclub-${e.id}`,
       kind: 'extracurricular',
@@ -32,8 +48,8 @@ export async function hackclub(load: Load, today: Date): Promise<Draft[]> {
       regions: [e.virtual ? 'International' : e.countryCode === 'CA' ? 'Canada' : 'United States'],
       audiences: ['High school'],
       location: e.virtual ? 'Online' : plain([e.city, e.state].filter(Boolean).join(', '), 80) || undefined,
-      dates: [...new Set([e.start, e.end].map((d) => String(d).slice(0, 10)))].join(' to '),
-      hideAfter: String(e.end).slice(0, 10),
+      dates: [...new Set([e.start, e.end].map((d) => localDay(d, e.state)))].join(' to '),
+      hideAfter: localDay(e.end, e.state),
       source: { name: 'Hack Club Hackathons', url: 'https://hackathons.hackclub.com/' },
     }));
 }

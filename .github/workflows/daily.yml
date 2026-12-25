@@ -41,10 +41,13 @@ jobs:
           path: public
       - id: deploy
         uses: actions/deploy-pages@v5
-      - name: Open one issue when a hand-picked link breaks
+      - name: Open an issue when a source fails or a hand-picked link breaks
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if grep -q ': FAILED' public/report.md && [ "$(gh issue list --state open --search 'A listing source failed in:title' --json number -q length)" = 0 ]; then
+            gh issue create --title "A listing source failed" --body-file public/report.md
+          fi
           grep -q '^## Broken links to fix (0)' public/report.md && exit 0
           [ "$(gh issue list --state open --search 'Broken links to fix in:title' --json number -q length)" = 0 ] || exit 0
           gh issue create --title "Broken links to fix" --body-file public/report.md
