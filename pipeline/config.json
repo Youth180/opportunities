@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "hackclub": { "enabled": true },
+    "adzuna": { "enabled": false, "countries": ["ca", "us"], "searches": ["internship", "student", "entry level"], "perSearch": 20 },
+    "simplify": { "enabled": true, "repo": "SimplifyJobs/Summer2027-Internships", "days": 21, "max": 150 },
+    "greenhouse": { "enabled": false, "boards": [] },
+    "volunteerconnector": { "enabled": false, "pages": 40 }
+  },
+  "blockedIds": [],
+  "blockedWords": ["senior", "sr", "staff", "principal", "director", "manager", "head of", "vp", "18+", "19+", "21+", "alcohol", "cannabis", "casino", "gambling", "tobacco", "vape", "commission only"]
+}

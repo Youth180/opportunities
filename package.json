@@ -1,0 +1,7 @@
+{
+  "name": "youth180-opportunities",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node pipeline/run.ts public" },
+  "dependencies": { "zod": "4.6.7" }
+}
