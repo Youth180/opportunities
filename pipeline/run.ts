@@ -28,7 +28,14 @@ const now = new Date();
 const { sources: s } = config;
 /** Yesterday's file, so one bad day at a source does not empty its listings. */
 const lastFile = join(out, 'content.json');
-const last = existsSync(lastFile) ? contentSchema.safeParse(JSON.parse(readFileSync(lastFile, 'utf8'))) : null;
+const readLast = () => {
+  try {
+    return existsSync(lastFile) ? contentSchema.safeParse(JSON.parse(readFileSync(lastFile, 'utf8'))) : null;
+  } catch {
+    return null; // A damaged file is replaced by today's.
+  }
+};
+const last = readLast();
 const previous = (id: string): Item[] => (last?.success ? last.data.items.filter((i) => i.id.startsWith(`${id}-`)) : []);
 
 const jobs: [string, boolean, () => Promise<Draft[]>][] = [
@@ -43,13 +50,15 @@ const report = ['# Daily update', '', '## Sources', ''];
 const collected = await Promise.all(
   jobs.map(async ([name, enabled, run]) => {
     if (!enabled) return { line: `- ${name}: off`, drafts: [] };
+    const kept: Draft[] = previous(name.replace(/ /g, '').toLowerCase());
     try {
       const drafts = await run();
+      // Nothing at all from a source that had listings means its format changed.
+      if (drafts.length === 0 && kept.length > 0) throw new Error('it returned no listings');
       return { line: `- ${name}: ${drafts.length} found`, drafts };
     } catch (error) {
-      const drafts = previous(name.replace(/ /g, '').toLowerCase());
       const why = error instanceof Error ? error.message : 'unknown';
-      return { line: `- ${name}: FAILED (${why}). Kept ${drafts.length} from last time`, drafts };
+      return { line: `- ${name}: FAILED (${why}). Kept ${kept.length} from last time`, drafts: kept };
     }
   }),
 );

@@ -2,7 +2,10 @@
 import type { Item } from '../src/content/schema.ts';
 
 export type Load = (url: string) => Promise<any>;
-export type Draft = Partial<Item> & Pick<Item, 'id' | 'kind' | 'title' | 'url'>;
+/** `fullText` is only for the blocked word check. It is never published. */
+export type Draft = Partial<Item> & Pick<Item, 'id' | 'kind' | 'title' | 'url'> & { fullText?: string };
+
+export const studentRole = /\b(intern(ship)?s?|co-?ops?|students?)\b/i;
 
 const plain = (s: unknown, max: number) => {
   const text = String(s ?? '')
@@ -79,6 +82,7 @@ export async function adzuna(
           kind: 'job',
           title: plain(j.title, 160),
           summary: plain(j.description, 220),
+          fullText: plain(j.description, 20000),
           url: https(j.redirect_url),
           regions: [country === 'ca' ? 'Canada' : 'United States'],
           organization: plain(j.company?.display_name, 100) || undefined,
@@ -97,7 +101,7 @@ export async function greenhouse(load: Load, today: Date, o: { boards: { id: str
   for (const board of o.boards) {
     const { jobs } = await load(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(board.id)}/jobs`);
     for (const j of jobs) {
-      if (!/\b(intern(ship)?|co-?op|student|new grad(uate)?|entry[- ]level|apprentice(ship)?)\b/i.test(j.title)) continue;
+      if (!studentRole.test(j.title) && !/\b(new grad(uate)?s?|entry[- ]level|apprentice(ship)?s?)\b/i.test(j.title)) continue;
       out.push({
         id: `greenhouse-${j.id}`,
         kind: 'job',
@@ -127,6 +131,7 @@ export async function volunteerconnector(load: Load, today: Date, o: { pages: nu
         kind: 'volunteering',
         title: plain(v.title, 160),
         summary: plain(v.description, 220),
+        fullText: plain(v.description, 20000),
         url: https(v.url),
         regions: ['Canada'],
         organization: plain(v.organization?.name, 120) || undefined,
@@ -166,7 +171,7 @@ export async function simplify(load: Load, today: Date, o: { repo: string; days:
   const since = today.getTime() / 1000 - o.days * 86400;
   const found = roles
     .filter((r) => r?.active && r.is_visible && r.date_posted >= since)
-    .filter((r) => String(r.degrees).includes("Bachelor's") && /\b(intern(ship)?s?|co-?op|student)\b/i.test(r.title))
+    .filter((r) => String(r.degrees).includes("Bachelor's") && studentRole.test(r.title))
     .filter((r) => [r.terms ?? []].flat().every((t) => t === 'N/A') || [r.terms ?? []].flat().some((t: string) => t !== 'N/A' && termOpen(t, today)))
     .map((r) => {
       const places = ([r.locations ?? []].flat() as string[]).filter((l) => canada.test(l) || unitedStates.test(l));

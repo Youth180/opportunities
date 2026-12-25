@@ -1,16 +1,15 @@
 /** Pure steps of the daily update, kept apart from the network so they can be tested. */
 import { contentSchema, type Content } from '../src/content/schema.ts';
-import type { Draft } from './sources.ts';
+import { studentRole, type Draft } from './sources.ts';
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** In a student role these name the team, not the level: "Product Manager Intern", "Senior Design Co-op". */
 const levels = ['senior', 'sr', 'staff', 'principal', 'director', 'manager', 'head of', 'vp'];
-const studentRole = /\b(intern(ship)?s?|co-?op|students?)\b/i;
 
 export function isBlocked(d: Draft, words: string[], ids: string[]): boolean {
   if (ids.includes(d.id)) return true;
-  const text = [d.title, d.summary, d.organization].filter(Boolean).join(' ').toLowerCase();
+  const text = [d.title, d.fullText ?? d.summary, d.organization].filter(Boolean).join(' ').toLowerCase();
   const checked = studentRole.test(d.title) ? words.filter((w) => !levels.includes(w.toLowerCase())) : words;
   return checked.some((w) => new RegExp(`(^|[^a-z0-9])${escape(w.toLowerCase())}($|[^a-z0-9])`).test(text));
 }
@@ -31,7 +30,7 @@ export function merge(base: Content, drafts: Draft[], o: { now: Date; words: str
     const parsed = one.safeParse(draft);
     if (!parsed.success || isBlocked(draft, o.words, o.ids)) continue;
     const item = parsed.data;
-    const repeat = `${item.title}|${item.organization ?? ''}|${item.location ?? ''}`.toLowerCase();
+    const repeat = `${item.title}|${item.organization ?? ''}|${item.location ?? ''}|${item.dates ?? ''}`.toLowerCase();
     if (seen.has(key(item.url)) || seen.has(repeat) || ids.has(item.id)) continue;
     if (item.hideAfter && item.hideAfter < o.now.toISOString().slice(0, 10)) continue;
     seen.add(key(item.url)).add(repeat);
