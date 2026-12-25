@@ -18,6 +18,8 @@ const itemSchema = z.object({
   area: text.optional(),
   level: z.enum(['Beginner', 'Intermediate']).optional(),
   time: z.enum(['15 min', '1 hour', 'Weekend']).optional(),
+  /** True for a site to search, rather than one thing to apply for. */
+  hub: z.boolean().optional(),
   // Filled in for live listings only.
   organization: text.optional(),
   location: text.optional(),

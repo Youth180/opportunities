@@ -16,7 +16,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-educanada",
@@ -28,7 +29,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-universities-canada",
@@ -40,7 +42,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-indspire",
@@ -64,7 +67,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-careeronestop-scholarship-finder",
@@ -76,7 +80,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-college-board-bigfuture",
@@ -88,7 +93,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-fastweb",
@@ -100,7 +106,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-scholarships-com",
@@ -112,7 +119,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-bold-org",
@@ -124,7 +132,8 @@
     "United States"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-daad",
@@ -136,7 +145,8 @@
     "International"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "scholarship-chevening-scholarships",
@@ -1076,7 +1086,8 @@
    "audiences": [
     "University"
    ],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-linkedin-jobs",
@@ -1086,7 +1097,8 @@
    "url": "https://www.linkedin.com/jobs/",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-indeed",
@@ -1096,17 +1108,19 @@
    "url": "https://www.indeed.com/",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-glassdoor",
    "kind": "job",
    "title": "Glassdoor",
-   "summary": "Comp insights + reviews",
+   "summary": "Pay information and company reviews",
    "url": "https://www.glassdoor.com/Job/index.htm",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-wellfound-angellist",
@@ -1116,7 +1130,8 @@
    "url": "https://wellfound.com/jobs",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-handshake",
@@ -1126,7 +1141,8 @@
    "url": "https://joinhandshake.com/",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-google-students",
@@ -1136,7 +1152,8 @@
    "url": "https://careers.google.com/students/",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-microsoft-university",
@@ -1146,7 +1163,8 @@
    "url": "https://careers.microsoft.com/v2/global/en/students",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-meta-university",
@@ -1156,17 +1174,19 @@
    "url": "https://www.metacareers.com/careerprograms/students",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-levels-fyi-internships",
    "kind": "job",
    "title": "Levels.fyi Internships",
-   "summary": "Comp & program info",
+   "summary": "Pay and program information",
    "url": "https://www.levels.fyi/internships/",
    "regions": [],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-eures-eu",
@@ -1178,7 +1198,8 @@
     "International"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-uk-find-a-job",
@@ -1190,7 +1211,8 @@
     "International"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-canada-job-bank",
@@ -1202,7 +1224,8 @@
     "Canada"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "job-seek-au-nz",
@@ -1214,7 +1237,8 @@
     "International"
    ],
    "audiences": [],
-   "topics": []
+   "topics": [],
+   "hub": true
   },
   {
    "id": "resource-intro-to-design-thinking",
@@ -1512,7 +1536,7 @@
      "heading": "Target the right roles",
      "items": [
       "Match your experience to the top 5 skills in the posting. If you hit 70%+, apply.",
-      "Use the job description’s wording in your resume (keywords = ATS fuel)."
+      "Use the job description’s wording in your resume. Many employers use software that looks for these words."
      ]
     },
     {
@@ -1542,7 +1566,7 @@
      "items": [
       "Search LinkedIn for “[Target role]” at [Company] → filter by school, location, or mutuals.",
       "Join communities: Slack/Discord groups, meetups, hackathons, online cohorts.",
-      "Comment thoughtfully on posts from hiring managers or founders; then DM."
+      "Comment thoughtfully on posts from hiring managers or founders, then send a message."
      ]
     },
     {
