@@ -1,0 +1,50 @@
+name: Daily opportunities update
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/**', 'pipeline/**', 'src/**']
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency: daily-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - run: node pipeline/run.ts public
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      - name: Save the new lists
+        run: |
+          git config user.name Youth180
+          git config user.email noreply@youth180.org
+          git add public
+          git commit -m "Update opportunities"
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Open one issue when a hand-picked link breaks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -q '^## Broken links to fix (0)' public/report.md && exit 0
+          [ "$(gh issue list --state open --search 'Broken links to fix in:title' --json number -q length)" = 0 ] || exit 0
+          gh issue create --title "Broken links to fix" --body-file public/report.md
