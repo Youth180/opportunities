@@ -151,7 +151,7 @@ export async function simplify(load: Load, today: Date, o: { repo: string; days:
   const found = roles
     .filter((r) => r?.active && r.is_visible && r.date_posted >= since)
     .filter((r) => String(r.degrees).includes("Bachelor's") && /\b(intern(ship)?s?|co-?op|student)\b/i.test(r.title))
-    .filter((r) => [r.terms ?? []].flat().every((t) => t === 'N/A') || r.terms.some((t: string) => t !== 'N/A' && termOpen(t, today)))
+    .filter((r) => [r.terms ?? []].flat().every((t) => t === 'N/A') || [r.terms ?? []].flat().some((t: string) => t !== 'N/A' && termOpen(t, today)))
     .map((r) => {
       const places = ([r.locations ?? []].flat() as string[]).filter((l) => canada.test(l) || unitedStates.test(l));
       const regions = [];
@@ -176,7 +176,7 @@ export async function simplify(load: Load, today: Date, o: { repo: string; days:
       topics: fields.filter(([test]) => test.test(r.category)).slice(0, 1).map(([, label]) => label),
       organization: plain(r.company_name, 100) || undefined,
       location: places.slice(0, 2).join('; ') + (places.length > 2 ? ` and ${places.length - 2} more` : ''),
-      dates: r.terms.filter((t: string) => t !== 'N/A' && termOpen(t, today)).join(', ') || undefined,
+      dates: [r.terms ?? []].flat().filter((t: string) => t !== 'N/A' && termOpen(t, today)).join(', ') || undefined,
       // Listed again tomorrow if it is still open.
       hideAfter: inDays(today, 7),
       source: { name: 'Simplify and Pitt CSC', url: `https://github.com/${o.repo}` },
