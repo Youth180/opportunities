@@ -23,12 +23,12 @@
 - Canada Service Corps: https://www.canada.ca/en/services/youth/canada-service-corps/services.html?province=all&theme=Building+an+inclusive+Canada#results
 - Canadian Red Cross: https://www.redcross.ca/volunteer
 - Volunteer MBC: https://www.volunteermbc.org
-- AmeriCorps (Serve.gov): https://www.americorps.gov/
 - Peel District School Board — volunteer listings: https://www.peelschools.org/students/40hours/volunteerjobboard/Pages/default.aspx
+- AmeriCorps (Serve.gov): https://www.americorps.gov/
 - Peace Corps: https://www.peacecorps.gov/
+- Earth Team Volunteers (USDA NRCS): https://www.nrcs.usda.gov/wps/portal/nrcs/main/national/people/volunteers/
 - UN Volunteers (UNV): https://www.unv.org/
 - International Federation of Red Cross and Red Crescent: https://www.ifrc.org/volunteer
-- Earth Team Volunteers (USDA NRCS): https://www.nrcs.usda.gov/wps/portal/nrcs/main/national/people/volunteers/
 - AFS Intercultural Programs: https://www.afs.org/
 - Red Cross (Canada): https://www.redcross.ca/volunteer
 - VEX Robotics: https://www.vexrobotics.com/competition
@@ -36,24 +36,24 @@
 - Rotary Interact: https://www.rotary.org/en/get-involved/interact-clubs
 - Devpost hackathons: https://devpost.com/hackathons
 - FBLA: https://fbla.org/
+- LinkedIn Jobs: https://www.linkedin.com/jobs/
 - Indeed: https://www.indeed.com/
 - Glassdoor: https://www.glassdoor.com/Job/index.htm
 - SEEK (AU/NZ): https://www.seek.com.au/
-- Why girls belong in tech: https://www.youth180.org/2020/08/why-its-important-to-have-girls-in-tech.html
-- Intro to Design Thinking: https://www.youth180.org/2025/08/intro-to-design-thinking.html
-- How to manage your time wisely: https://www.youth180.org/2020/04/how-to-manage-your-time-wisely.html
 - E-learning resources: https://www.youth180.org/2020/08/e-learning-ressources.html
-- Tools to overcome imposter syndrome: https://www.youth180.org/2025/07/tools-to-overcome-imposter-syndrome.html
-- Build your first portfolio: https://www.youth180.org/2026/04/build-your-first-portfolio.html
+- Intro to Design Thinking: https://www.youth180.org/2025/08/intro-to-design-thinking.html
+- Why girls belong in tech: https://www.youth180.org/2020/08/why-its-important-to-have-girls-in-tech.html
 - Saturday schedules: how to balance your time: https://www.youth180.org/2019/09/saturday-scheduleshow-to-balance-time.html
+- How to manage your time wisely: https://www.youth180.org/2020/04/how-to-manage-your-time-wisely.html
 - Leadership — it's about listening: https://www.youth180.org/2020/04/leadership-its-about-listening.html
+- Build your first portfolio: https://www.youth180.org/2026/04/build-your-first-portfolio.html
+- Tools to overcome imposter syndrome: https://www.youth180.org/2025/07/tools-to-overcome-imposter-syndrome.html
 - AI basics, responsible use & how to verify outputs: https://www.youth180.org/2026/04/ai-literacy.html
-- Youth are what brings us together: https://www.youth180.org/2019/09/youth-are-what-brings-us-together.html
 - Virtual school tips for students: https://www.youth180.org/2020/11/virtual-school-tips-for-students.html
-- Virtual volunteer opportunities: https://www.youth180.org/2020/12/virtual-volunteer-opportunities.html
-- How to find scholarships that fit you: https://www.youth180.org/2026/04/how-to-find-scholarships-that-fit-you.html
+- Strategic communication: https://www.youth180.org/2025/08/strategic-communication.html
+- Youth are what brings us together: https://www.youth180.org/2019/09/youth-are-what-brings-us-together.html
 - Financial literacy tips for youth: https://www.youth180.org/2019/12/financial-literacy-tips.html
 - What employers actually look for: https://www.youth180.org/2026/04/what-employers-look-for-resume-career.html
 - About Youth180 — our story: https://www.youth180.org/2019/09/about-youth-360.html
-- Strategic communication: https://www.youth180.org/2025/08/strategic-communication.html
-- Ten Thousand Villages: https://www.tenthousandvillages.ca/
+- Virtual volunteer opportunities: https://www.youth180.org/2020/12/virtual-volunteer-opportunities.html
+- How to find scholarships that fit you: https://www.youth180.org/2026/04/how-to-find-scholarships-that-fit-you.html
